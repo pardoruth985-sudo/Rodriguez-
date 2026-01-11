@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miranda | Rapunzel Profile</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2000') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Trebuchet MS', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Filtro morado mágico */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 13, 82, 0.5); 
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            box-shadow: 0 0 15px #ffd700;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-music {
+            background: linear-gradient(45deg, #ffcc33, #f1c40f);
+            color: #4b3621;
+        }
+
+        .btn-about {
+            background: linear-gradient(45deg, #fff176, #f9e106);
+            color: #333;
+            border: 2px dashed #e67e22;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        #video-container {
+            display: none;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ffd700;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.8rem; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="https://xatimg.com/image/lZrmintzdpun.jpg" alt="Miranda" class="avatar">
+        
+        <h1>Miranda</h1>
+        <p>✨ Buscando las luces flotantes y viviendo mi propio cuento de hadas. ¡Bienvenido a mi torre mágica! ✨</p>
+        
+        <div class="btn-container">
+            <button class="btn btn-music" onclick="toggleMusic()">🎵 Music</button>
+            <a href="https://xatimg.com/image/uQ9x8nGnhGkV.jpg" target="_blank" class="btn btn-about">📝 About</a>
+        </div>
+
+        <div id="video-container">
+            <iframe width="100%" height="215" src="https://www.youtube.com/embed/xpynrWgSzuo" title="VUDÚ Letra" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            var videoDiv = document.getElementById("video-container");
+            if (videoDiv.style.display === "none" || videoDiv.style.display === "") {
+                videoDiv.style.display = "block";
+            } else {
+                videoDiv.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
